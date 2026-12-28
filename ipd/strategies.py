@@ -1,5 +1,7 @@
 """Strategies. 'C' = cooperate, 'D' = defect."""
 
+import random
+
 
 class Strategy:
     name = "Strategy"
@@ -19,4 +21,37 @@ class AlwaysCooperate(Strategy):
         return "C"
 
 
-# TODO: AlwaysDefect, TitForTat, Grudger, Random, ...
+class AlwaysDefect(Strategy):
+    name = "AlwaysDefect"
+
+    def move(self, mine, theirs):
+        return "D"
+
+
+class TitForTat(Strategy):
+    name = "TitForTat"
+
+    def move(self, mine, theirs):
+        if not theirs:
+            return "C"
+        return theirs[-1]
+
+
+class Grudger(Strategy):
+    name = "Grudger"
+
+    def move(self, mine, theirs):
+        if "D" in theirs:
+            return "D"
+        else:
+            return "C"
+
+
+class Random(Strategy):
+    name = "Random"
+
+    def __init__(self, seed=None):
+        self.rng = random.Random(seed)
+
+    def move(self, mine, theirs):
+        return self.rng.choice(["C", "D"])
